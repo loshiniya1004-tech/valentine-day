@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine's Greeting Card 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(120deg,#ff9a9e,#fad0c4);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+/* Falling hearts */
+.heart {
+  position: fixed;
+  top: -10px;
+  color: pink;
+  font-size: 20px;
+  animation: fall 6s linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+/* Envelope */
+.envelope {
+  width: 300px;
+  height: 200px;
+  background: #fff;
+  margin: 40px auto;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+}
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 100px solid #f5b7b1;
+}
+
+/* Letter */
+.letter {
+  display: none;
+  background: #fff;
+  padding: 20px;
+  margin: auto;
+  width: 80%;
+  border-radius: 15px;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 36px;
+  color: #c0392b;
+}
+
+/* Buttons */
+button {
+  padding: 10px 15px;
+  margin: 8px;
+  border: none;
+  border-radius: 20px;
+  background: #e84393;
+  color: white;
+  cursor: pointer;
+}
+
+/* Gallery */
+.gallery img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin: 5px;
+  border-radius: 10px;
+}
+
+/* Floral borders */
+.border-rose { border: 10px solid pink; }
+.border-lily { border: 10px solid lavender; }
+.border-tulip { border: 10px solid lightcoral; }
+
+/* Wax seals */
+.seal {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 5px;
+  cursor: pointer;
+}
+.red { background: crimson; }
+.gold { background: gold; }
+.purple { background: purple; }
+
+/* Map */
+#map {
+  width: 80%;
+  height: 300px;
+  margin: 20px auto;
+}
+</style>
+</head>
+
+<body>
+
+<h1>💌 My Valentine Card 💌</h1>
+
+<!-- Music -->
+<button onclick="toggleMusic()">🎵 Music</button>
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c9b6e6f7c6.mp3">
+</audio>
+
+<!-- Envelope -->
+<div class="envelope" onclick="openEnvelope()"></div>
+
+<div class="letter border-rose" id="letter">
+  <textarea id="messageInput" placeholder="Type your love message..." rows="4" cols="40"></textarea>
+  <br>
+  <button onclick="showMessage()">Show Message</button>
+  <p class="script" id="loveMessage"></p>
+
+  <!-- Poem -->
+  <button onclick="generatePoem()">Generate Secret Poem</button>
+  <p class="script" id="poem"></p>
+
+  <!-- Countdown -->
+  <h3>Countdown to Valentine's Day</h3>
+  <div id="countdown"></div>
+
+  <!-- Gallery -->
+  <h3>Our Memories 📸</h3>
+  <input type="file" multiple onchange="loadImages(event)">
+  <div class="gallery" id="gallery"></div>
+
+  <!-- Floral Border -->
+  <h3>Choose Floral Border</h3>
+  <button onclick="setBorder('border-rose')">Rose</button>
+  <button onclick="setBorder('border-lily')">Lily</button>
+  <button onclick="setBorder('border-tulip')">Tulip</button>
+
+  <!-- Wax Seal -->
+  <h3>Choose Wax Seal</h3>
+  <div class="seal red" onclick="setSeal('crimson')"></div>
+  <div class="seal gold" onclick="setSeal('gold')"></div>
+  <div class="seal purple" onclick="setSeal('purple')"></div>
+
+  <!-- Map -->
+  <h3>Our Memory Map 🌍</h3>
+  <div id="map"></div>
+</div>
+
+<script>
+// Falling hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*20) + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},300);
+
+// Envelope
+function openEnvelope() {
+  document.querySelector(".letter").style.display = "block";
+}
+
+// Message
+function showMessage() {
+  let msg = document.getElementById("messageInput").value;
+  document.getElementById("loveMessage").innerText = msg;
+}
+
+// Music
+let playing = false;
+function toggleMusic() {
+  let music = document.getElementById("music");
+  playing ? music.pause() : music.play();
+  playing = !playing;
+}
+
+// Poem generator
+const poems = [
+ "Your love is my sunrise, my sweetest song.",
+ "In your eyes, I found my forever.",
+ "Every heartbeat whispers your name.",
+ "You are my today and all my tomorrows."
+];
+function generatePoem() {
+  document.getElementById("poem").innerText =
+    poems[Math.floor(Math.random()*poems.length)];
+}
+
+// Countdown
+function updateCountdown() {
+  let vday = new Date("Feb 14, 2026").getTime();
+  let now = new Date().getTime();
+  let diff = vday - now;
+  let days = Math.floor(diff/(1000*60*60*24));
+  document.getElementById("countdown").innerText =
+    days + " days to go 💕";
+}
+setInterval(updateCountdown,1000);
+
+// Gallery
+function loadImages(e) {
+  let gallery = document.getElementById("gallery");
+  for(let file of e.target.files) {
+    let img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    gallery.appendChild(img);
+  }
+}
+
+// Border
+function setBorder(border) {
+  let letter = document.getElementById("letter");
+  letter.className = "letter " + border;
+}
+
+// Wax seal
+function setSeal(color) {
+  document.querySelector(".envelope").style.background = color;
+}
+
+// Map (simple Google Maps iframe)
+document.getElementById("map").innerHTML = `
+<iframe 
+width="100%" height="100%" 
+src="https://www.google.com/maps?q=Paris&output=embed">
+</iframe>`;
+</script>
+</body>
+</html>
